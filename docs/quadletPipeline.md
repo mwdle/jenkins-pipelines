@@ -115,7 +115,7 @@ String and file credentials use their Jenkins credential ID as the Podman secret
 ```groovy
 [
     type: 'string',
-    credentialsId: 'caddy_cloudflare_api_token'
+    credentialsId: 'caddy_cloudflare_token'
 ]
 ```
 
@@ -124,8 +124,8 @@ To use a different Podman secret name:
 ```groovy
 [
     type: 'string',
-    credentialsId: 'cloudflare-api-token',
-    podmanSecretStringName: 'caddy_cloudflare_api_token'
+    credentialsId: 'cloudflare-token',
+    podmanSecretStringName: 'caddy_cloudflare_token'
 ]
 ```
 
@@ -155,7 +155,7 @@ The resulting names can be referenced normally from a Quadlet:
 
 ```ini
 [Container]
-Secret=caddy_cloudflare_api_token,target=cloudflare_api_token
+Secret=caddy_cloudflare_token,target=cloudflare_token
 ```
 
 ---
@@ -208,7 +208,7 @@ quadletPipeline(
     podmanSecretMappings: [
         [
             type: 'string',
-            credentialsId: 'caddy_cloudflare_api_token'
+            credentialsId: 'caddy_cloudflare_token'
         ],
         [
             type: 'usernamePassword',
