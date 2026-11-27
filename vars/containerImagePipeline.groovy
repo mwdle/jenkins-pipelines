@@ -15,7 +15,7 @@ void call(Map configParams = [:]) {
         alertEmail:                     env.ALERT_EMAIL?.trim() ?: null,
         postCheckoutSteps:              null,
         // Parameter defaults
-        defaultRegistryCredential:      'Forgejo PAT',
+        defaultRegistryCredential:      'jenkins-forgejo-token',
         defaultRegistryHost:            'git.mwdle.com',
         defaultImageName:               '',
         defaultTag:                     'latest',

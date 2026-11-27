@@ -80,7 +80,7 @@ The configured Podman service must support remote image builds and pushes.
 | `additionalTriggers`        | List    | Additional scripted pipeline trigger objects (default: `[]`).                                                          |
 | `alertEmail`                | String  | Email address for failure notifications (default: `ALERT_EMAIL`, or disabled when unset).                              |
 | `postCheckoutSteps`         | Closure | Custom steps to run after checkout (default: `null`).                                                                  |
-| `defaultRegistryCredential` | String  | Default Jenkins credential ID for `REGISTRY_CREDENTIAL` (default: `Forgejo PAT`).                                      |
+| `defaultRegistryCredential` | String  | Default Jenkins credential ID for `REGISTRY_CREDENTIAL` (default: `jenkins-forgejo-token`).                            |
 | `defaultRegistryHost`       | String  | Default value for `REGISTRY_HOST` (default: `git.mwdle.com`).                                                          |
 | `defaultImageName`          | String  | Default value for `IMAGE_NAME` (default: empty).                                                                       |
 | `defaultTag`                | String  | Default value for `TAG` (default: `latest`).                                                                           |
