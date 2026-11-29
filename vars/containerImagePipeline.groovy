@@ -16,7 +16,7 @@ void call(Map configParams = [:]) {
         postCheckoutSteps:              null,
         // Parameter defaults
         defaultRegistryCredential:      'jenkins-forgejo-token',
-        defaultRegistryHost:            'git.mwdle.com',
+        defaultRegistryHost:            'git.mikewad.com',
         defaultImageName:               '',
         defaultTag:                     'latest',
         defaultContainerfile:           'Containerfile',

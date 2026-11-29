@@ -61,7 +61,7 @@ The configured Podman service must support remote image builds and pushes.
 
 | Parameter             | Type       | Description                                                                      |
 | --------------------- | ---------- | -------------------------------------------------------------------------------- |
-| `REGISTRY_HOST`       | String     | Container registry hostname, such as `git.mwdle.com` or `docker.io`.             |
+| `REGISTRY_HOST`       | String     | Container registry hostname, such as `docker.io`.                                |
 | `IMAGE_NAME`          | String     | Image repository name, such as `lab/jenkins-agent`.                              |
 | `REGISTRY_CREDENTIAL` | Credential | Jenkins Username with password credential used to access the container registry. |
 | `TAG`                 | String     | Image tag to build and push (default: `latest`).                                 |
@@ -78,10 +78,10 @@ The configured Podman service must support remote image builds and pushes.
 | `disableSecurityScan`       | Boolean | Disable the shared Trivy filesystem and image scans (default: `false`).                                                |
 | `cronSchedule`              | String  | Cron expression for periodic builds (default: `null`).                                                                 |
 | `additionalTriggers`        | List    | Additional scripted pipeline trigger objects (default: `[]`).                                                          |
-| `alertEmail`                | String  | Email address for failure notifications (default: `ALERT_EMAIL`, or disabled when unset).                              |
+| `alertEmail`                | String  | Email address for failure notifications (default: `ALERT_EMAIL` environment variable, or disabled when unset).         |
 | `postCheckoutSteps`         | Closure | Custom steps to run after checkout (default: `null`).                                                                  |
 | `defaultRegistryCredential` | String  | Default Jenkins credential ID for `REGISTRY_CREDENTIAL` (default: `jenkins-forgejo-token`).                            |
-| `defaultRegistryHost`       | String  | Default value for `REGISTRY_HOST` (default: `git.mwdle.com`).                                                          |
+| `defaultRegistryHost`       | String  | Default value for `REGISTRY_HOST` (default: `git.mikewad.com`).                                                        |
 | `defaultImageName`          | String  | Default value for `IMAGE_NAME` (default: empty).                                                                       |
 | `defaultTag`                | String  | Default value for `TAG` (default: `latest`).                                                                           |
 | `defaultContainerfile`      | String  | Default value for `CONTAINERFILE` (default: `Containerfile`).                                                          |
@@ -159,8 +159,4 @@ containerImagePipeline(
 
 - The first build configures parameters and branch indexing behavior, then exits with a `NOT_BUILT` result without building or publishing an image. Run the job again to build it.
 - Changes to job properties and parameter defaults take effect after a build updates the job configuration.
-- Concurrent builds of the same job are disabled by default.
 - The Jenkins workspace is cleaned after every run using the Workspace Cleanup plugin.
-- Failure notifications use the Jenkins `ALERT_EMAIL` environment variable by default. Set `alertEmail` in the Jenkinsfile to override it; notifications are disabled when neither provides an address.
-- The registry hostname must be explicit. Use `docker.io` for Docker Hub.
-- PinP retains image layers for subsequent build caching. The Jenkins workspace is the build context and is removed after every run.
