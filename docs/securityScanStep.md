@@ -9,7 +9,7 @@ The **Security Scan** step is a Jenkins shared library function that integrates 
 This step acts as a lightweight security monitor that provides insights without interrupting deployments:
 
 1. **Filesystem & Secret Scanning:** Scans repository dependencies, Dockerfiles, and code for known vulnerabilities, misconfigurations, and leaked secrets using `trivy fs`.
-2. **Compose Integration:** Optionally scans a given container image reference using `trivy image`.
+2. **Container Image Scanning:** Optionally scans a given container image reference using `trivy image`.
 3. **Native UI Integration:** Outputs all findings in Trivy's native JSON format and uses the Jenkins Warnings Next Generation plugin to generate dedicated security dashboards, trend graphs, and line-level code highlighting.
 4. **Non-Blocking Warnings:** Scans run without interrupting pipeline execution. If issues are found, the build is gracefully marked as **`UNSTABLE`** in Jenkins via a quality gate.
 
